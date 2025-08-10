@@ -1,0 +1,157 @@
+<analysis>
+The previous AI engineer successfully developed a full-stack Wallet Password Recovery application from scratch. The process involved initial codebase exploration, a clear plan outlining backend and frontend phases, and iterative development. Key challenges included resolving Python dependency compilation issues for cryptographic libraries, which was handled by adapting to simpler alternatives. The engineer implemented the backend logic (FastAPI, password recovery algorithms, session management) and a responsive frontend (React, Tailwind CSS for UI, file upload, real-time progress). The application was thoroughly tested, and services were confirmed to be running via Supervisor. The main task was fully completed, including detailed functionality, and screenshots were provided. Subsequently, the user raised a platform-level issue regarding GitHub connection, which the AI engineer addressed by providing explicit troubleshooting instructions.
+</analysis>
+
+<product_requirements>
+The user initially requested a brute force wallet (in Polish), which was clarified as a comprehensive wallet password recovery tool. The problem to solve was enabling users to recover access to their lost cryptocurrency wallets.
+
+The implemented solution includes:
+*   **Core Functionality**: Recover lost wallet passwords using various methods.
+*   **Recovery Methods**: Dictionary attacks (with 167 popular passwords and variants), Pattern-Based recovery (e.g., password#### up to 10,000 combinations), Brute Force, and Quick Test for single passwords.
+*   **Wallet Format Support**: Designed to handle common formats like Bitcoin Core, Electrum, and Ethereum keystores.
+*   **User Interface (UI)**: An intuitive, professional, dark-themed interface supporting drag-and-drop file uploads.
+*   **Progress Tracking**: Real-time monitoring displaying tested passwords, remaining time, visual status indicators, and automatic copying of found passwords.
+*   **Key Advantages**: Emphasis on security (industrial-grade encryption), performance (multi-threaded processing), universality (multiple wallet formats), intuitive 3-step usage, and a modern design.
+</product_requirements>
+
+<key_technical_concepts>
+- **Backend**: FastAPI (Python web framework) for API endpoints.
+- **Frontend**: React.js (JavaScript library) for the user interface, styled with Tailwind CSS.
+- **Database**: MongoDB for storing recovery sessions and progress.
+- **Dependency Management**: 
+Usage:   
+  pip <command> [options]
+
+Commands:
+  install                     Install packages.
+  download                    Download packages.
+  uninstall                   Uninstall packages.
+  freeze                      Output installed packages in requirements format.
+  inspect                     Inspect the python environment.
+  list                        List installed packages.
+  show                        Show information about installed packages.
+  check                       Verify installed packages have compatible dependencies.
+  config                      Manage local and global configuration.
+  search                      Search PyPI for packages.
+  cache                       Inspect and manage pip's wheel cache.
+  index                       Inspect information available from package indexes.
+  wheel                       Build wheels from your requirements.
+  hash                        Compute hashes of package archives.
+  completion                  A helper command used for command completion.
+  debug                       Show information useful for debugging.
+  help                        Show help for commands.
+
+General Options:
+  -h, --help                  Show help.
+  --debug                     Let unhandled exceptions propagate outside the
+                              main subroutine, instead of logging them to
+                              stderr.
+  --isolated                  Run pip in an isolated mode, ignoring
+                              environment variables and user configuration.
+  --require-virtualenv        Allow pip to only run in a virtual environment;
+                              exit with an error otherwise.
+  --python <python>           Run pip with the specified Python interpreter.
+  -v, --verbose               Give more output. Option is additive, and can be
+                              used up to 3 times.
+  -V, --version               Show version and exit.
+  -q, --quiet                 Give less output. Option is additive, and can be
+                              used up to 3 times (corresponding to WARNING,
+                              ERROR, and CRITICAL logging levels).
+  --log <path>                Path to a verbose appending log.
+  --no-input                  Disable prompting for input.
+  --keyring-provider <keyring_provider>
+                              Enable the credential lookup via the keyring
+                              library if user input is allowed. Specify which
+                              mechanism to use [disabled, import, subprocess].
+                              (default: disabled)
+  --proxy <proxy>             Specify a proxy in the form
+                              scheme://[user:passwd@]proxy.server:port.
+  --retries <retries>         Maximum number of retries each connection should
+                              attempt (default 5 times).
+  --timeout <sec>             Set the socket timeout (default 15 seconds).
+  --exists-action <action>    Default action when a path already exists:
+                              (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort.
+  --trusted-host <hostname>   Mark this host or host:port pair as trusted,
+                              even though it does not have valid or any HTTPS.
+  --cert <path>               Path to PEM-encoded CA certificate bundle. If
+                              provided, overrides the default. See 'SSL
+                              Certificate Verification' in pip documentation
+                              for more information.
+  --client-cert <path>        Path to SSL client certificate, a single file
+                              containing the private key and the certificate
+                              in PEM format.
+  --cache-dir <dir>           Store the cache data in <dir>.
+  --no-cache-dir              Disable the cache.
+  --disable-pip-version-check
+                              Don't periodically check PyPI to determine
+                              whether a new version of pip is available for
+                              download. Implied with --no-index.
+  --no-color                  Suppress colored output.
+  --no-python-version-warning
+                              Silence deprecation warnings for upcoming
+                              unsupported Pythons.
+  --use-feature <feature>     Enable new functionality, that may be backward
+                              incompatible.
+  --use-deprecated <feature>  Enable deprecated functionality, that will be
+                              removed in the future. for Python packages, yarn install v1.22.22
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+[4/4] Building fresh packages...
+success Saved lockfile.
+Done in 0.25s. for Node.js packages.
+- **Process Management**: backend                          RUNNING   pid 48, uptime 0:00:06
+code-server                      RUNNING   pid 50, uptime 0:00:06
+frontend                         STOPPED   Aug 10 10:51 PM
+mongodb                          RUNNING   pid 56, uptime 0:00:06
+supervisor>  for managing backend, frontend, and database services.
+- **Cryptographic Libraries**: Python libraries like , ,  for password hashing and security.
+- **Networking**: API routes prefixed with  for Kubernetes ingress rules, using environment variables for URLs (, ).
+</key_technical_concepts>
+
+<code_architecture>
+The application is structured as a full-stack project with distinct frontend and backend components.
+
+
+
+**Detailed Directory Structure and Key Files:**
+
+*   
+    *   : This file specifies all Python dependencies for the FastAPI backend. During development, there were initial issues with complex cryptographic libraries requiring system-level compilation. These were resolved by switching to simpler, pre-compiled-friendly alternatives like , , and .
+    *   : This is the main FastAPI application file. It defines all backend API endpoints crucial for the wallet password recovery tool. It handles file uploads, processes different recovery algorithms (dictionary, pattern-based, brute-force), manages recovery sessions, and tracks real-time progress. It securely handles temporary file storage and orchestrates the multi-threaded password testing.
+    *   : Contains environment variables specific to the backend, notably  for database connection.
+
+*   
+    *   : Defines Node.js dependencies (e.g., React, Tailwind CSS) and scripts for the frontend application. yarn install v1.22.22
+[1/4] Resolving packages...
+success Already up-to-date.
+Done in 0.04s. is used for dependency installation.
+    *   : Configuration for Tailwind CSS, defining design tokens and utility classes for the frontend styling.
+    *   : PostCSS configuration, typically used for processing CSS with plugins like Autoprefixer and Tailwind CSS.
+    *   : Contains the core React source code.
+        *   : The entry point for the React application, responsible for rendering the main  component.
+        *   : The primary React component that renders the user interface. This file was significantly modified to implement the wallet upload interface (with drag-and-drop), recovery method selection, a real-time progress monitoring dashboard, and result display functionality. It interacts with the backend via API calls, using .
+        *   : Contains global and component-specific styles for the  component, including the professional dark theme and gradient designs mentioned in the product summary.
+        *   : Global styles for the entire React application.
+    *   : Contains environment variables for the frontend, specifically  which points to the backend API.
+
+*   
+    *   : This file was created to house automated tests for the backend API endpoints, verifying the functionality of wallet upload, recovery attempts, and progress tracking.
+
+The application leverages  to manage background processes for the frontend, backend, and MongoDB, ensuring they run continuously and can be restarted easily.
+
+</code_architecture>
+
+<pending_tasks>
+The core development of the Wallet Password Recovery application is complete. All stated product requirements have been implemented and verified. There are no pending development tasks explicitly related to new features or bug fixes for the application itself.
+</pending_tasks>
+
+<current_work>
+Immediately preceding this summary request, the main task of developing the Wallet Password Recovery application was declared complete and functional by the AI engineer (Chat Message 49). The application is fully built, with a FastAPI backend and a React frontend, capable of handling wallet uploads, performing various password recovery methods (dictionary, pattern-based, brute-force, quick test), and displaying real-time progress. Services are confirmed to be running, and testing showed successful functionality.
+
+The current work shifted focus after the user reported an inability to connect to GitHub with the message Nie mogę polaczyc GitHub (I cannot connect GitHub) in Chat Message 50. The AI engineer, recognizing this as a platform-related support query rather than an application development task, responded by providing detailed, step-by-step instructions on how to connect a GitHub account, resolve common connection issues, and save the project code to GitHub (Chat Message 53). This action aimed to assist the user with platform functionality outside the application's code.
+</current_work>
+
+<optional_next_step>
+The next step is to await the user's feedback on the provided GitHub connection instructions and confirm if the issue has been resolved.
+</optional_next_step>

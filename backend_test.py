@@ -13,7 +13,7 @@ from datetime import datetime
 import tempfile
 
 class WalletRecoveryAPITester:
-    def __init__(self, base_url="https://b2b9836d-5d33-4481-9e21-2c3a22974401.preview.emergentagent.com"):
+    def __init__(self, base_url="https://a08d0d99-6d97-4c37-9b58-56eb81f3606c.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.session_id = None
